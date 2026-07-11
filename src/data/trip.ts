@@ -23,6 +23,12 @@ export interface Activity {
   nav?: string
 }
 
+export interface AltTrack {
+  title: string
+  note?: string
+  activities: Activity[]
+}
+
 export interface Day {
   id: string
   num: number
@@ -34,6 +40,7 @@ export interface Day {
   country: Country
   drive?: { km: string; time?: string; route?: string }
   activities: Activity[]
+  altTrack?: AltTrack
   sleep?: string
   sleepNav?: string
 }
@@ -47,7 +54,7 @@ export const directionsUrl = (query: string) =>
 export const trip = {
   title: 'Brno → Baltic → Alling',
   subtitle: 'Family road trip · 1–14 August 2026',
-  party: '6 people — 2 adults + kids 9–14',
+  party: '6 people — 2 adults + kids 9–14, all fit for long walks and rides',
   vehicle: 'Own diesel van, camping + some cabins',
   km: '~3,200 km',
   days: 14,
@@ -96,6 +103,7 @@ export const bookNow: BookNowItem[] = [
   {
     id: 'canal',
     label: 'Elbląg Canal cruise, Mon 3 Aug (Buczyniec)',
+    detail: 'Seasonal and busy.',
   },
   {
     id: 'gdansk',
@@ -112,7 +120,7 @@ export const bookNow: BookNowItem[] = [
   },
   {
     id: 'campsites',
-    label: 'Campsites: Toruń (D1), Malbork (D2), Międzyzdroje (D8), Rathen/Königstein (D13)',
+    label: 'Campsites: Toruń (D1) · Malbork (D2) · Międzyzdroje/Świnoujście (D8) · Rathen or Königstein (D13)',
   },
 ]
 
@@ -159,8 +167,8 @@ export const days: Day[] = [
       {
         name: 'Malbork Castle — Historical Route',
         slot: 'Afternoon · ~3.5 h',
-        desc: "Largest brick castle on earth, UNESCO. Grand Master's Palace, the palm-vaulted Knights' Refectory, High Castle, armoury and ramparts. Audio guide included — reviewers rate it unusually good. Afterwards, free view of the whole castle from across the Nogat river.",
-        cost: '~€90–110 for six (adult ~80 zł, reduced ~60 zł). Family ticket exists — caps at 2 guardians + children 7–18.',
+        desc: "Largest brick castle on earth, UNESCO — the former capital of the Teutonic Order. Grand Master's Palace, the palm-vaulted Knights' Refectory, High Castle, armoury and ramparts. Audio guide included, available in Czech — reviewers rate it unusually good. Afterwards, free view of the whole castle from across the Nogat river — arguably the best photo.",
+        cost: '~€90–110 for six (adult ~80 zł, reduced ~60 zł). Family ticket exists — caps at 2 guardians + children 7–18. Under-7s free (collect a "0" ticket).',
         tips: [
           { kind: 'warn', text: 'Book the timed slot — entry capped at 500 people/hour.' },
           {
@@ -184,13 +192,14 @@ export const days: Day[] = [
     date: '3 Aug',
     dow: 'Mon',
     title: 'Elbląg Canal → Westerplatte → Gdańsk',
+    star: true,
     country: 'PL',
-    drive: { km: '~70 km east to Buczyniec, then ~130 km to Gdańsk' },
+    drive: { km: '~70 km east to Buczyniec, then ~130 km west to Gdańsk' },
     activities: [
       {
         name: 'Elbląg Canal, Buczyniec',
         slot: 'Morning',
-        desc: 'Boats hauled overland on rail cradles, up ~30 m, powered purely by water. Built 1860 — the only working system of its kind in the world. The Izba Historii Kanału Elbląskiego museum (18 zł each, cash only) has a short film that explains the mechanism well.',
+        desc: 'Boats hauled overland on rail cradles, up ~30 m, powered purely by water. Built 1860 by Georg Steenke — the only working system of its kind in the world. The Izba Historii Kanału Elbląskiego museum (18 zł each, cash only) has a short film that explains the mechanism properly.',
         cost: 'Cruise ~€110–140 for six · museum 18 zł each (cash only)',
         tips: [
           {
@@ -227,9 +236,9 @@ export const days: Day[] = [
     beach: true,
     activities: [
       {
-        name: 'Museum of the Second World War',
+        name: 'Museum of the Second World War (Track A)',
         slot: 'Morning · 3–4 h',
-        desc: 'World-class: 5,000 m² of exhibition, 14 m underground. July–August hours run late (~20:00) — useful flexibility. Ticket includes the children\'s exhibition.',
+        desc: 'World-class — European Museum of the Year: 5,000 m² of exhibition, 14 m underground. July–August hours run late (~20:00) — useful flexibility. Ticket includes the children\'s exhibition.',
         cost: 'Free on Tuesdays (capped at 2,500 visitors) · paid ~160 zł ≈ €38 for six',
         tips: [
           { kind: 'do', text: 'Free on Tuesdays, capped at 2,500 — on an August Tuesday it goes early. Arrive at 10:00 opening.' },
@@ -246,19 +255,53 @@ export const days: Day[] = [
         nav: 'Museum of the Second World War, Gdańsk',
       },
       {
-        name: 'Beach: Brzeźno / Stogi',
-        slot: 'Midday decompression',
-        desc: "Tram, ~20 min. Go straight here after the WWII Museum — three hours in the Holocaust rooms needs decompressing. This isn't optional for the 9-year-old.",
-        nav: 'Brzeźno Beach, Gdańsk',
-      },
-      {
-        name: 'Gdynia: ORP Błyskawica',
+        name: 'Gdynia: ORP Błyskawica (Track A)',
         slot: 'Afternoon · ~1 h',
-        desc: 'WW2 destroyer you walk through: boiler room, torpedoes, depth charges. Dar Pomorza tall ship alongside. Open Tuesday (closed Mondays). Never stack two heavy museums — the destroyer is the reward.',
+        desc: 'WW2 destroyer you walk through: boiler room, torpedo tubes, depth charges, mines. Served at Narvik, Dunkirk, Normandy. Dar Pomorza tall ship moored alongside. Open Tuesday (closed Mondays). Never stack two heavy museums — the destroyer is the reward, the beach is the reset.',
         cost: '~€7 pp',
         nav: 'ORP Błyskawica, Gdynia',
       },
+      {
+        name: 'Beach: Brzeźno / Stogi',
+        slot: 'Evening',
+        desc: "Tram, ~20 min. Not optional. After three hours in the Holocaust rooms, the 9-year-old needs this. Decompression, not luxury.",
+        nav: 'Brzeźno Beach, Gdańsk',
+      },
     ],
+    altTrack: {
+      title: 'Track B — for anyone skipping the heavy museums',
+      note: "For anyone who doesn't want four hours of Holocaust exhibition and a warship. The museum's own guidance is 12+, so the age line may matter more than any other. The split is almost free — the two halves of the day land two minutes' walk apart, reuniting at the aquarium. ~€15–20 a head → roughly €50 for three people.",
+      activities: [
+        {
+          name: 'Mariacka Street',
+          slot: '10:00',
+          desc: 'The loveliest street in Gdańsk: stone terraces, carved portals, gargoyles, amber stalls the whole length. Free.',
+          nav: 'Mariacka Street, Gdańsk',
+        },
+        {
+          name: "St Mary's tower",
+          slot: '11:00',
+          desc: '405 steps, 78 m. Best view in the city. Opens 11:00; queue rarely over 10 minutes; no booking needed. A proper climb — the kids will eat it for breakfast.',
+          nav: "St Mary's Church, Gdańsk",
+        },
+        {
+          name: 'Amber Museum, Great Mill',
+          slot: '12:30 · 1–2 h',
+          desc: 'Gdańsk is the amber capital. Genuinely good and interactive, not a gift shop, and housed in a medieval flour mill. Tue 10:00–20:00.',
+          nav: 'Amber Museum, Gdańsk',
+        },
+        {
+          name: 'Gdynia Aquarium',
+          slot: '15:30',
+          desc: "Two minutes' walk from ORP Błyskawica — the two tracks reunite here. Open 9:00–21:00. Same SKM train there and back.",
+          nav: 'Gdynia Aquarium',
+        },
+        {
+          name: 'Also available',
+          desc: 'Oliwa Cathedral (SKM 20 min) — the famous organ with short demonstrations several times a day, plus a free park; donation entry. Wet-weather swap: Hevelianum, a hands-on science centre built into hilltop fortifications with city views. Sopot pier (511 m, the longest wooden pier in Europe, 20 min by SKM) works either day — charges entry in summer daytime, free late evening.',
+        },
+      ],
+    },
     sleep: 'Gdańsk apartment (night 2)',
   },
   {
@@ -273,20 +316,46 @@ export const days: Day[] = [
     activities: [
       {
         name: 'Cycle the spit',
-        desc: 'Flat, sandy, ~35 km end to end on a dedicated path.',
+        desc: 'Flat, sandy, ~35 km end to end on a dedicated path. The main event either way.',
         nav: 'Hel, Poland',
       },
       {
-        name: 'Museum of Coastal Defence, Hel',
+        name: 'Museum of Coastal Defence, Hel (Track A)',
         desc: 'The Hel Fortified Region — 406 mm battery emplacements. Serious WW2 hardware, cheap.',
         nav: 'Museum of Coastal Defence, Hel, Poland',
       },
       {
-        name: 'Fokarium + beaches',
-        desc: 'Seal sanctuary. Beaches on both sides: open Baltic one side, calm Puck Bay the other, 10 minutes apart. The bay is shallow, calm and noticeably warmer — that\'s the swimming side. Open Baltic side = waves and bodyboards.',
+        name: 'Fokarium',
+        desc: 'Seal sanctuary.',
+        tips: [
+          {
+            kind: 'warn',
+            text: 'August queues are brutal around feeding times — visitors report hours in the sun for a ten-minute show, and commentary is Polish-only. Go at opening or skip it. Three hours on the beach beats three hours in a queue.',
+          },
+        ],
         nav: 'Fokarium, Hel, Poland',
       },
+      {
+        name: 'Hel lighthouse climb',
+        desc: 'Short climb, wide view over the spit.',
+        nav: 'Hel Lighthouse, Poland',
+      },
+      {
+        name: 'Chałupy / Jastarnia — kitesurfing capital',
+        desc: "Poland's kitesurfing capital. Watching is a spectacle; SUP and board rental is cheap.",
+        nav: 'Chałupy, Poland',
+      },
+      {
+        name: 'Beaches — both sides',
+        desc: "Sea on one side, Puck Bay on the other, 10 minutes apart. The bay is shallow, calm and noticeably warmer — that's the swimming side. The open Baltic side is the waves-and-bodyboards side.",
+        nav: 'Plaża Hel, Poland',
+      },
     ],
+    altTrack: {
+      title: 'Track B — Hel without the hardware',
+      note: "Hel is already the light day. Track B just drops the coastal-defence museum and keeps cycling the spit, both beaches, the lighthouse, the Chałupy kitesurfers, and the Fokarium (at opening only). If you'd rather leave the coast entirely: Kashubia (~50 km SW) has the upside-down house at Szymbark, lakes and Wieżyca hill — but it duplicates the lake landscape you'll get in Denmark and costs a beach day. Keep Hel.",
+      activities: [],
+    },
     sleep: 'Campsite or cabin, Hel / Władysławowo',
     sleepNav: 'Camping Władysławowo, Poland',
   },
@@ -308,11 +377,11 @@ export const days: Day[] = [
         tips: [
           {
             kind: 'money',
-            text: "Don't pay for the electric carts (\"meleks\") or the boat. Rent bikes in Łeba and ride the ~8 km forest path from Rąbka to the Łącka Dune; climb it; return along the beach. ~16–20 km loop. On foot it's ~5.5 km each way.",
+            text: "Don't pay for the electric carts (\"meleks\") or the boat. Rent bikes in Łeba and ride the ~8 km forest path from Rąbka to the Łącka Dune; climb it; return along the beach. ~16–20 km loop. On foot it's ~5.5 km each way — well within the kids' range.",
           },
           {
             kind: 'skip',
-            text: 'Skip the Rąbka rocket museum (17 zł pp). Tired exhibits, almost no English. Far better rockets at Peenemünde on D9.',
+            text: 'Skip the Rąbka rocket museum (17 zł pp). German Rheintochter/V-2 test site, but tired exhibits and almost no English. Far better rockets at Peenemünde on D9.',
           },
         ],
         nav: 'Wydma Łącka, Słowiński Park Narodowy',
@@ -365,7 +434,7 @@ export const days: Day[] = [
       {
         name: 'Gosań cliffs (optional, if early)',
         slot: 'Morning',
-        desc: "Poland's highest sea cliffs (~90 m) — a short walk from the Międzyzdroje coastal trail rather than the full 12 km traverse.",
+        desc: "Poland's highest sea cliffs (~90 m) — a short walk from the Międzyzdroje coastal trail rather than the full 12 km traverse. (You'll get plenty of ridge walking on D14.)",
         nav: 'Gosań, Wolin National Park, Poland',
       },
       {
@@ -394,14 +463,20 @@ export const days: Day[] = [
       {
         name: 'Historical-Technical Museum Peenemünde',
         slot: 'Start at 10:00 opening',
-        desc: 'The V-1/V-2 development site, in the old power station. Audio guide ~€2.50; skip the €1.50 roof platform. Open 7 days.',
+        desc: 'The V-1/V-2 development site, housed in the original power station. Audio guide ~€2.50 (worth it, multiple languages); skip the €1.50 roof platform. Open 7 days.',
         cost: '≈ €55–70 for six (adult ~€13.50, kids reduced)',
+        tips: [
+          {
+            kind: 'do',
+            text: 'This is the one big ticket worth paying in full — the thematic centrepiece of the whole trip.',
+          },
+        ],
         links: [{ label: 'museum-peenemuende.de', url: 'https://museum-peenemuende.de' }],
         nav: 'Historisch-Technisches Museum Peenemünde',
       },
       {
         name: 'U-461 submarine',
-        desc: 'Soviet missile sub in the harbour you climb through: torpedo room, periscope, launchers. Signage largely German-only; irrelevant. The kids will rate this above the museum.',
+        desc: 'Soviet missile sub in the harbour you climb through: torpedo room, periscope, launch tubes. Signage largely German-only; irrelevant. The kids will rate this above the museum — ask them which they want if you\'re short on time.',
         cost: '~€45–55 for six',
         tips: [{ kind: 'do', text: 'Do it — kids rate it above the museum.' }],
         nav: 'U-461 U-Boot Museum, Peenemünde',
@@ -533,7 +608,7 @@ export const days: Day[] = [
           },
           {
             kind: 'warn',
-            text: 'Do not plan on Boofen. Sleeping under the sandstone overhangs is legal only 16 June–31 Jan, only at the 58 marked sites, and only in direct connection with rock climbing. A family hiking trip doesn\'t qualify.',
+            text: 'Do not plan on Boofen. Sleeping under the sandstone overhangs is legal only 16 June–31 Jan, only at the 58 marked sites, and only in direct connection with rock climbing. A family hiking trip doesn\'t qualify, and enforcement has tightened. Book a campsite in Rathen or Königstein.',
           },
         ],
       },
@@ -553,8 +628,14 @@ export const days: Day[] = [
       {
         name: 'Bundeswehr Military History Museum, Dresden',
         slot: 'Morning · Fri 10:00–18:00',
-        desc: 'The Libeskind wedge: V-2, aircraft, tanks, and a genuinely thoughtful exhibition. Best value on the trip. Closed Wednesdays — Friday is fine. Under-18s typically free/reduced (verify).',
+        desc: 'The Libeskind wedge: V-2, aircraft, tanks, and a genuinely thoughtful exhibition on violence and war rather than a hardware parade. Best value on the trip. Closed Wednesdays — Friday is fine. Under-18s typically free/reduced at Bundeswehr museums (verify).',
         cost: '~€5 adult',
+        tips: [
+          {
+            kind: 'warn',
+            text: 'Dresden has a low-emission zone — you need a green Umweltplakette on the windscreen. Get one before you travel.',
+          },
+        ],
         links: [{ label: 'mhmbw.de', url: 'https://www.mhmbw.de' }],
         nav: 'Militärhistorisches Museum der Bundeswehr, Dresden',
       },
@@ -586,15 +667,19 @@ export const beachDays: BeachDay[] = [
   {
     day: 'D4 · Tue',
     where: 'Brzeźno / Stogi, Gdańsk',
-    notes: "Tram, ~20 min. Go straight here after the WWII Museum. Three hours in the Holocaust rooms needs decompressing — this isn't optional for the 9-year-old.",
+    notes: 'Tram, ~20 min. Straight here after the WWII Museum. Decompression, not luxury.',
   },
   {
     day: 'D5 · Wed',
     where: 'Hel peninsula',
-    notes: 'Sea on one side, Puck Bay on the other, 10 min apart. The bay is shallow, calm and noticeably warmer — that\'s the swimming side. Open Baltic side = waves and bodyboards.',
+    notes: "Sea one side, Puck Bay the other, 10 min apart. The bay is shallow, calm and noticeably warmer — that's the swimming side.",
   },
-  { day: 'D6 · Thu', where: 'Łeba, afternoon', notes: 'After the dunes.' },
-  { day: 'D7 · Fri', where: 'Łeba — full day', notes: 'The one proper rest day. Fine white quartz sand.' },
+  { day: 'D6 · Thu', where: 'Łeba, from mid-afternoon', notes: 'After the dunes.' },
+  {
+    day: 'D7 · Fri',
+    where: 'Łeba — full day',
+    notes: 'The one proper rest day. Fine white quartz sand. Zero driving.',
+  },
   {
     day: 'D10–12',
     where: 'Denmark',
@@ -619,7 +704,7 @@ export const budget: BudgetRow[] = [
   { item: 'Contingency (tyre, weather, an unplanned hotel)', eur: '300–400' },
 ]
 
-export const budgetTotal = { subtotal: '2,130–2,610', total: '≈ 2,450–3,000' }
+export const budgetTotal = { subtotal: '2,130–2,610', total: '2,450–3,000' }
 
 export const upgrades: BudgetRow[] = [
   { item: 'Malbork full Historical Route (interiors)', eur: '90–110' },
@@ -628,20 +713,113 @@ export const upgrades: BudgetRow[] = [
   { item: 'Hjejlen paddle steamer, Silkeborg', eur: '90–130' },
   { item: 'Moesgaard, Aarhus', eur: '~40' },
   { item: '2–3 cabin nights instead of tent', eur: '200–280' },
+  { item: 'Track B (amber museum, tower, aquarium) for 3 people', eur: '~50' },
 ]
 
-export const notWorthIt: string[] = [
-  'Westerplatte by boat (~€140) — bus 106 does the same job',
-  'Königstein Fortress (~€90) — Lilienstein is free and better',
-  'Legoland Billund (~€270+)',
-  'Rąbka rocket museum — cheap but poor',
-  'Dune carts / boat at Łeba — you have bikes and legs',
+export interface CutRow {
+  item: string
+  cost: string
+  why: string
+}
+
+export const cuts: CutRow[] = [
+  {
+    item: 'Westerplatte by boat',
+    cost: '~€140',
+    why: 'Bus 106 does the same job. The site is free either way. That €140 buys the Elbląg cruise.',
+  },
+  {
+    item: 'Königstein Fortress',
+    cost: '~€90',
+    why: 'Lilienstein opposite is free, has the better view, and includes the fortress in the view.',
+  },
+  { item: 'Legoland Billund', cost: '€270+', why: 'Not what this trip is.' },
+  {
+    item: 'Rąbka rocket museum',
+    cost: '~€24',
+    why: 'Cheap but poor. Tired exhibits, no English. Peenemünde does it properly.',
+  },
+  {
+    item: 'Dune carts / boat at Łeba',
+    cost: '€40–60',
+    why: 'You have bikes and legs. The ride out is half the pleasure.',
+  },
+  {
+    item: 'Polish Aviation Museum, Kraków',
+    cost: '~1.5 days',
+    why: 'Not a money problem: it pulls the whole route east. See the aviation problem below.',
+  },
 ]
 
 export const moneyLevers: string[] = [
-  "Family's garden in Alling (~€200–280 saved)",
+  "Family's garden in Alling — biggest single saving (~€200–280)",
   'Buy all food for Denmark in Germany — Lidl/Aldi near Rostock, before boarding on D9',
   'Poland is the cheap country. Camp there, eat there. Denmark and Germany are transit.',
+  "Free Malbork Monday was worth ~€100 — but we're deliberately not taking it (interiors matter more). The saving we keep is the free Tuesday museum, worth ~€38, and only if the queue cooperates.",
+]
+
+export const savingsNote =
+  'Savings vs the "normal tourist" version: roughly €450–600, from bikes instead of dune carts · bus 106 instead of the Westerplatte boat · Lilienstein instead of Königstein · free Tuesday · no Legoland.'
+
+export interface AviationFix {
+  fix: string
+  cost: string
+  verdict: string
+}
+
+export const aviationProblem = {
+  intro:
+    'There is no great aviation museum on the Brno → Baltic → Jutland line. WW2 and rocketry come almost free on this route (Westerplatte → WWII Museum → destroyer → Peenemünde → submarine → Occupation Museum → Dresden). Aircraft don\'t. Three fixes, in order of cost:',
+  fixes: [
+    {
+      fix: 'Danmarks Flymuseum, Stauning ✅',
+      cost: '0 route days; one Denmark day',
+      verdict: 'Chosen. No detour, no extra driving.',
+    },
+    {
+      fix: 'Deutsches Technikmuseum, Berlin',
+      cost: 'Return via Berlin instead of Dresden',
+      verdict:
+        'Great for 9–14 (aviation hall + trains + hands-on Spectrum). But loses Dresden and Saxon Switzerland. Closed Mondays.',
+    },
+    {
+      fix: 'Polish Aviation Museum, Kraków',
+      cost: '~1.5 days; pulls the route east',
+      verdict: 'The best collection by far (~200 aircraft). Wrong trip. Closed Mondays.',
+    },
+  ] as AviationFix[],
+}
+
+export const practicalities: TrapRow[] = [
+  { label: 'Czechia', detail: 'Motorway vignette (dálniční známka).' },
+  {
+    label: 'Poland',
+    detail:
+      'State motorways free for cars, but A1 Toruń–Gdańsk (Amber One) is a private concession — pay at the gates. A2 west and A4 Katowice–Kraków also tolled.',
+  },
+  {
+    label: 'Germany',
+    detail:
+      'No car toll — but you need a green Umweltplakette for the Dresden low-emission zone (D14). Get one before you travel.',
+  },
+  { label: 'Denmark', detail: 'No road tolls. Great Belt Bridge ~DKK 260 each way.' },
+  {
+    label: 'Świnoujście',
+    detail:
+      'The new Świna tunnel (opened 2023) makes the Międzyzdroje → Peenemünde run easy. Confirm current toll status for cars.',
+  },
+  { label: 'Cash', detail: 'Elbląg Canal museum is cash only. Carry złoty.' },
+  {
+    label: 'Groceries',
+    detail: 'Poland cheap · Germany moderate · Denmark punishing. Load the car at Rostock.',
+  },
+]
+
+export const ageNotes: string[] = [
+  'Museum of the Second World War (Gdańsk): the museum itself recommends 12+. Parents consistently report it lands well with teenagers and hard on younger children. Have an exit plan for the 9-year-old, and go to the beach afterwards.',
+  "Auschwitz and Stutthof: not on this trip. The Auschwitz museum advises against under-14s, and it doesn't belong on a family camping holiday. If the eldest wants it, that's a separate trip in a few years.",
+  "Peenemünde handles its subject seriously (slave labour at Mittelbau-Dora, not just rocket engineering) — which is right, but means it isn't a hardware playground.",
+  'Pacing rule: one heavy museum per day, maximum, always paired with something physical — a dune, a rampart, a submarine ladder, a beach.',
 ]
 
 export interface TrapRow {
@@ -650,36 +828,46 @@ export interface TrapRow {
 }
 
 export const traps: TrapRow[] = [
-  { label: 'Closed Mondays', detail: 'Museum of the Second World War (Gdańsk), ORP Błyskawica' },
   {
-    label: 'Malbork Monday',
+    label: 'Closed Mondays',
+    detail:
+      'Museum of the Second World War (Gdańsk) · ORP Błyskawica · Deutsches Technikmuseum (Berlin) · Polish Aviation Museum (Kraków)',
+  },
+  {
+    label: 'Malbork Mondays',
     detail: 'Free — but grounds only. Interiors unavailable at any price. Hence Sunday.',
   },
-  { label: 'Closed Wednesdays', detail: 'Bundeswehr Military History Museum (Dresden) — we go Friday' },
-  { label: 'Free day', detail: 'WWII Museum Gdańsk = Tuesday (2,500-visitor cap)' },
+  {
+    label: 'Closed Wednesdays',
+    detail: 'Bundeswehr Military History Museum, Dresden — we go Friday, fine',
+  },
+  { label: 'Free day', detail: 'WWII Museum Gdańsk = Tuesday (2,500-visitor cap, shorter hours)' },
   {
     label: 'Open 7 days',
-    detail: 'Malbork paid routes, Westerplatte, Słowiński dunes, Peenemünde, U-461, Fort Gerharda, Bastei',
+    detail: 'Malbork paid routes · Westerplatte · Słowiński dunes · Peenemünde · U-461 · Fort Gerharda · Bastei',
   },
+  { label: 'Capacity-capped', detail: 'Malbork: 500/hour — book the slot' },
   { label: 'Cash only', detail: 'Elbląg Canal museum (Izba Historii)' },
-  { label: 'Capacity-capped', detail: 'Malbork 500/hour — book the slot' },
+  { label: 'Guided-tour only', detail: 'Fort Gerharda' },
 ]
 
 export const campingNote = {
-  title: 'Camping note — August fire risk',
-  body: 'Poland\'s free legal wild camping ("Zanocuj w lesie": 600,000+ ha, groups up to 9, up to 2 nights, no booking) is real and free — but August is peak fire-risk season, and forest entry bans (zakaz wstępu do lasu) are routinely imposed exactly then. Budget for paid campsites; treat any free forest night as a bonus. If open: no water, no toilets, no car park; boundaries unsignposted — navigate with the mBDL app or the forest map portal. Denmark: a Camping Key Europe card is often expected — buy on arrival.',
+  title: 'Camping — Poland, Germany, Denmark',
+  body: 'Poland — "Zanocuj w lesie" free legal wild camping: State Forests have opened 600,000+ hectares across 425 forest districts to legal bivouacking; groups up to 9 people, up to 2 consecutive nights, no notification needed. Six of you fits comfortably. BUT August is peak fire-risk season, and forest entry bans (zakaz wstępu do lasu) are routinely imposed exactly then — budget for paid campsites and treat any free forest night as a bonus. If it is open: no water, no toilets, no bins, no car park — park legally outside and carry your kit in; open fires only where explicitly permitted, gas stoves depend on the local forest district; boundaries are not signposted — navigate with the mBDL app or the forest map portal. Germany — no Boofen: sleeping under the sandstone overhangs is legal only 16 June–31 Jan, only at the 58 designated sites, and only in direct connection with rock climbing; book a campsite. Denmark — the family\'s garden in Alling if at all possible; a Camping Key Europe card is often expected at Danish sites (buy on arrival); Danish campsites charge per person, which hurts badly at ×6.',
   link: { label: 'bdl.lasy.gov.pl — forest map', url: 'https://bdl.lasy.gov.pl/portal/mapy' },
 }
 
 export const verifyList: string[] = [
-  'Scandlines fare class for 9 Aug — book first, verify second',
-  'Malbork Historical Route: family-ticket rules for 2 adults + 4 kids',
-  'Elbląg Canal: which cruise — Buczyniec short cruise (what the schedule assumes) vs the full Elbląg–Ostróda day',
-  'WWII Museum Gdańsk: whether free-Tuesday tickets can be reserved online',
+  'Scandlines fare class and passenger inclusion for 9 Aug — book first, verify second',
+  'Malbork Historical Route: family-ticket rules for 2 adults + 4 kids (cap is 2 guardians)',
+  'Elbląg Canal: which cruise — the short Buczyniec cruise (what this schedule assumes) vs the full Elbląg–Ostróda day',
+  'WWII Museum Gdańsk: whether free-Tuesday tickets can be reserved online, and the exact August closing time',
   'Dresden MHM: under-18 admission policy',
   'Danmarks Flymuseum Stauning: Wednesday opening in August',
   'Polish forest fire bans, closer to the date (bdl.lasy.gov.pl)',
-  'Bikes: rack for 6? If yes, Hel (D5) and Łeba (D6) both improve. If not, rent locally — both towns have plenty of cheap rental.',
+  'Świna tunnel toll status for cars',
+  'Green Umweltplakette for Dresden — order before departure',
+  'Bikes: do you have a rack for six? If yes, Hel (D5) and Łeba (D6) both improve substantially, and Usedom has good flat coastal paths too. If not, rent locally — Łeba and Hel both have plenty of cheap rental.',
 ]
 
 export const importantLinks: SiteLink[] = [

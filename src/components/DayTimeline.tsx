@@ -1,6 +1,6 @@
 import { Fragment } from 'react'
-import { Bed, Car, Star, Waves } from '@phosphor-icons/react'
-import { countryNames, days, type Day } from '@/data/trip'
+import { ArrowsSplit, Bed, Car, Star, Waves } from '@phosphor-icons/react'
+import { countryNames, days, type Activity, type Day } from '@/data/trip'
 import { countryBg, ExtLink, NavButton, SectionHeading, TipLine } from '@/components/shared'
 import { cn } from '@/lib/utils'
 
@@ -11,6 +11,32 @@ function BorderCrossing({ from, to }: { from: Day; to: Day }) {
         {countryNames[from.country]} → {countryNames[to.country]} border
       </span>
       <span className="h-px flex-1 border-t border-dashed border-foreground/25" />
+    </div>
+  )
+}
+
+function ActivityCard({ activity: a }: { activity: Activity }) {
+  return (
+    <div className="border border-border bg-card p-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h4 className="text-base font-bold text-foreground">{a.name}</h4>
+        {a.slot && <span className="font-mono text-xs text-muted-foreground">{a.slot}</span>}
+      </div>
+      <p className="mt-1.5 text-sm/relaxed text-foreground/85">{a.desc}</p>
+      {a.cost && <p className="mt-2 font-mono text-xs font-medium text-amber-accent">{a.cost}</p>}
+      {a.tips && a.tips.length > 0 && (
+        <ul className="mt-3 space-y-1.5">
+          {a.tips.map((t) => (
+            <TipLine key={t.text} tip={t} />
+          ))}
+        </ul>
+      )}
+      {(a.nav || (a.links && a.links.length > 0)) && (
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+          {a.nav && <NavButton query={a.nav} />}
+          {a.links?.map((l) => <ExtLink key={l.url} link={l} />)}
+        </div>
+      )}
     </div>
   )
 }
@@ -62,33 +88,28 @@ function DayCard({ day }: { day: Day }) {
 
       <div className="mt-4 space-y-4">
         {day.activities.map((a) => (
-          <div key={a.name} className="border border-border bg-card p-4">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h4 className="text-base font-bold text-foreground">{a.name}</h4>
-              {a.slot && (
-                <span className="font-mono text-xs text-muted-foreground">{a.slot}</span>
-              )}
-            </div>
-            <p className="mt-1.5 text-sm/relaxed text-foreground/85">{a.desc}</p>
-            {a.cost && (
-              <p className="mt-2 font-mono text-xs font-medium text-amber-accent">{a.cost}</p>
-            )}
-            {a.tips && a.tips.length > 0 && (
-              <ul className="mt-3 space-y-1.5">
-                {a.tips.map((t) => (
-                  <TipLine key={t.text} tip={t} />
-                ))}
-              </ul>
-            )}
-            {(a.nav || (a.links && a.links.length > 0)) && (
-              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-                {a.nav && <NavButton query={a.nav} />}
-                {a.links?.map((l) => <ExtLink key={l.url} link={l} />)}
-              </div>
-            )}
-          </div>
+          <ActivityCard key={a.name} activity={a} />
         ))}
       </div>
+
+      {day.altTrack && (
+        <div className="mt-4 border-l-2 border-amber-accent bg-accent/40 p-4">
+          <h4 className="flex items-center gap-2 font-signage text-xs text-accent-foreground">
+            <ArrowsSplit weight="bold" className="size-4 shrink-0" />
+            {day.altTrack.title}
+          </h4>
+          {day.altTrack.note && (
+            <p className="mt-2 text-sm/relaxed text-foreground/85">{day.altTrack.note}</p>
+          )}
+          {day.altTrack.activities.length > 0 && (
+            <div className="mt-3 space-y-3">
+              {day.altTrack.activities.map((a) => (
+                <ActivityCard key={a.name} activity={a} />
+              ))}
+            </div>
+          )}
+        </div>
+      )}
 
       {day.sleep && (
         <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">

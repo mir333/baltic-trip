@@ -1,4 +1,4 @@
-import { budget, budgetTotal, moneyLevers, notWorthIt, upgrades } from '@/data/trip'
+import { budget, budgetTotal, cuts, moneyLevers, savingsNote, upgrades } from '@/data/trip'
 import { SectionHeading } from '@/components/shared'
 import { CheckCircle, XCircle } from '@phosphor-icons/react'
 
@@ -21,7 +21,7 @@ export function BudgetSection() {
             <tr className="bg-muted/50">
               <td className="px-4 py-2.5 font-bold text-foreground">Total</td>
               <td className="px-4 py-2.5 text-right font-mono text-sm font-bold whitespace-nowrap text-amber-accent">
-                €{budgetTotal.total}
+                ≈ €{budgetTotal.total}
               </td>
             </tr>
           </tbody>
@@ -46,15 +46,23 @@ export function BudgetSection() {
           </ul>
         </div>
         <div>
-          <h3 className="font-signage text-xs text-destructive">Still not worth it</h3>
+          <h3 className="font-signage text-xs text-destructive">What we cut and why</h3>
           <ul className="mt-3 divide-y divide-border border border-border bg-card">
-            {notWorthIt.map((n) => (
-              <li key={n} className="flex items-baseline gap-2 px-3 py-2 text-sm text-foreground/85">
-                <XCircle
-                  weight="fill"
-                  className="size-4 shrink-0 translate-y-0.5 text-destructive/70"
-                />
-                {n}
+            {cuts.map((c) => (
+              <li key={c.item} className="px-3 py-2">
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="flex items-baseline gap-2 text-sm font-semibold text-foreground">
+                    <XCircle
+                      weight="fill"
+                      className="size-4 shrink-0 translate-y-0.5 text-destructive/70"
+                    />
+                    {c.item}
+                  </span>
+                  <span className="font-mono text-xs font-semibold whitespace-nowrap text-foreground">
+                    {c.cost}
+                  </span>
+                </div>
+                <p className="mt-0.5 pl-6 text-sm/relaxed text-foreground/75">{c.why}</p>
               </li>
             ))}
           </ul>
@@ -71,6 +79,9 @@ export function BudgetSection() {
             </li>
           ))}
         </ol>
+        <p className="mt-4 border-l-2 border-cz pl-3 text-sm/relaxed text-muted-foreground">
+          {savingsNote}
+        </p>
       </div>
     </section>
   )
